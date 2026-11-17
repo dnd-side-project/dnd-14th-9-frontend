@@ -135,10 +135,12 @@ export function SessionListFilterBar({
             onChange={onSetParticipants}
           />
 
+          {/* 숨김 상태에서도 flex 아이템으로 남아 gap이 한 번 더 생기므로 음수 마진으로 상쇄합니다. */}
           <div
-            className={`flex items-center overflow-hidden transition-all duration-300 ease-in-out ${
-              hasAnyFilter ? "ml-xs max-w-[40px] opacity-100" : "ml-0 max-w-0 opacity-0"
-            }`}
+            className={cn(
+              "flex items-center overflow-hidden transition-all duration-300 ease-in-out",
+              hasAnyFilter ? "ml-xs max-w-[40px] opacity-100" : "-ml-md max-w-0 opacity-0"
+            )}
           >
             <Button
               size="small"
