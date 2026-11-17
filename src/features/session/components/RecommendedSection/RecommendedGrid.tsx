@@ -87,6 +87,7 @@ export function RecommendedGrid({
                   createdAt={session.startTime}
                   title={session.title}
                   nickname={session.hostNickname}
+                  description={session.summary}
                   currentParticipants={session.currentParticipants}
                   maxParticipants={session.maxParticipants}
                   durationMinutes={session.sessionDurationMinutes}
@@ -115,6 +116,7 @@ export function RecommendedGrid({
                 createdAt={session.startTime}
                 title={session.title}
                 nickname={session.hostNickname}
+                description={session.summary}
                 currentParticipants={session.currentParticipants}
                 maxParticipants={session.maxParticipants}
                 durationMinutes={session.sessionDurationMinutes}
