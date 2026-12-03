@@ -24,5 +24,5 @@ export function RealtimeMemberEmojiCard({
   // 대상 멤버는 서버가 토큰으로 판별하므로 memberId를 넘기지 않는다.
   const emojis = sseData ? mapEmojiResultToItems(sseData.my) : initialEmojis;
 
-  return <ReceivedEmojiCard data={emojis} />;
+  return <ReceivedEmojiCard data={emojis} title="내가 받은 리액션" />;
 }
