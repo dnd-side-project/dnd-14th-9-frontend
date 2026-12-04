@@ -65,13 +65,13 @@ export function ParticipantGoalSection({
             <span className="truncate text-xs font-bold text-gray-500">{goal}</span>
             <div className="mt-md flex items-center gap-2">
               {/* 달성률 */}
-              <span className="text-text-secondary text-xs">달성률</span>
+              <span className="text-text-secondary text-xs">투두 달성률</span>
               <span className="px-xs py-2xs text-text-secondary rounded-xs bg-white/8 text-xs">
                 {todoAchievementRate}%
               </span>
               <span className="text-text-disabled text-xs">|</span>
               {/* 집중도 */}
-              <span className="text-text-secondary text-xs">집중도</span>
+              <span className="text-text-secondary text-xs">집중률</span>
               <span className="px-xs py-2xs rounded-xs bg-red-600/20 text-xs text-red-500">
                 {focusRate}%
               </span>

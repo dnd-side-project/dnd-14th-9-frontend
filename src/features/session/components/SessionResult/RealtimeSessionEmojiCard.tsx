@@ -23,5 +23,5 @@ export function RealtimeSessionEmojiCard({
   // 참여자 리포트에서는 세션 전체 합계를 노출한다.
   const emojis = sseData ? mapEmojiResultToItems(sseData.total) : initialEmojis;
 
-  return <ReceivedEmojiCard data={emojis} />;
+  return <ReceivedEmojiCard data={emojis} title="주고받은 리액션" />;
 }

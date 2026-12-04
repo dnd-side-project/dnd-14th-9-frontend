@@ -69,7 +69,7 @@ export default function ActivitySummaryCard({
             indicatorClassName="bg-border-strong"
           />
           <p className="text-text-muted font-regular text-[11px]">
-            전체 참여 시간 대비 {data.focusRate}%를 집중했어요!
+            전체 참여 시간 대비 {data.focusRate}% 집중했어요!
           </p>
         </div>
       </div>
