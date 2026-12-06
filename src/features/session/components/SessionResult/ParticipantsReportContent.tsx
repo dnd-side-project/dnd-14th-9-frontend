@@ -87,9 +87,9 @@ export async function ParticipantsReportContent({ sessionId }: ParticipantsRepor
       <section className="gap-lg py-lg flex flex-col rounded-lg">
         <div className="flex items-center justify-between">
           <div className="flex flex-col gap-1">
-            <h2 className="text-text-primary text-base font-bold md:text-lg">참여자 목록</h2>
+            <h2 className="text-text-primary text-base font-bold md:text-lg">참여 인원 목록</h2>
             <p className="text-text-secondary text-[11px] md:text-[15px]">
-              이번 세션에 함께한 참여자들이에요
+              이번 세션을 함께 진행한 참여자에게 리액션을 남겨보세요!
             </p>
           </div>
         </div>
