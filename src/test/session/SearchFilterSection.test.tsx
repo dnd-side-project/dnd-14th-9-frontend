@@ -64,6 +64,21 @@ describe("SearchFilterSection", () => {
     expect(scrollContainer.style.maskImage).toBe("");
   });
 
+  it("모바일 래퍼 높이가 버튼 높이(h-11 = 44px)를 잘라내지 않는다", () => {
+    render(<SearchFilterSection />);
+
+    // jsdom은 레이아웃을 계산하지 못하므로 래퍼 max-h 클래스로 확인한다. 버튼 높이를 바꾸면 이 값도 함께 바꿔야 한다.
+    const button = screen.getByRole("button", { name: "전체" });
+    const wrapper = button.parentElement?.parentElement as HTMLDivElement;
+    expect(button).toHaveClass("h-11");
+    expect(wrapper).toHaveClass("max-md:max-h-[44px]");
+
+    fireEvent.click(screen.getByRole("button", { name: "카테고리 펼치기" }));
+
+    // 3줄 × 44px + 줄 간격 8px × 2
+    expect(wrapper).toHaveClass("max-md:max-h-[148px]");
+  });
+
   it("가로 스크롤 이벤트 발생 시 컴포넌트 리렌더링 없이 DOM style.maskImage를 직접 갱신한다", () => {
     render(<SearchFilterSection />);
 
