@@ -12,11 +12,11 @@ export function SearchFilterSectionSkeleton() {
 
       {/* 카테고리 필터 버튼 스켈레톤 */}
       <div className="gap-xs flex w-full items-center md:justify-center">
-        <div className="gap-xs md:gap-sm flex min-w-0 flex-1 flex-wrap items-center [scrollbar-width:none] max-md:min-h-[41px] max-md:flex-nowrap max-md:overflow-x-auto md:justify-center [&::-webkit-scrollbar]:hidden">
+        <div className="gap-xs md:gap-sm flex min-w-0 flex-1 flex-wrap items-center [scrollbar-width:none] max-md:min-h-11 max-md:flex-nowrap max-md:overflow-x-auto md:justify-center [&::-webkit-scrollbar]:hidden">
           {SKELETON_BUTTON_WIDTHS.map((width, i) => (
             <div
               key={i}
-              className="bg-surface-strong h-[41px] shrink-0 animate-pulse rounded-sm md:h-11"
+              className="bg-surface-strong h-11 shrink-0 animate-pulse rounded-sm"
               style={{ width }}
             />
           ))}
