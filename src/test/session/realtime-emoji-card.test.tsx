@@ -75,6 +75,17 @@ describe("받은 이모지 카드 실시간 갱신", () => {
     expect(screen.getByText("아직 받은 리액션이 없어요")).toBeInTheDocument();
   });
 
+  it("결과 페이지 카드 제목은 '내가 받은 리액션', 리포트 페이지 카드 제목은 '주고받은 리액션'입니다", () => {
+    const { unmount } = render(
+      <RealtimeMemberEmojiCard sessionId="900" initialEmojis={EMPTY_INITIAL} />
+    );
+    expect(screen.getByText("내가 받은 리액션")).toBeInTheDocument();
+    unmount();
+
+    render(<RealtimeSessionEmojiCard sessionId="900" initialEmojis={EMPTY_INITIAL} />);
+    expect(screen.getByText("주고받은 리액션")).toBeInTheDocument();
+  });
+
   // 명세는 reaction-summary-updated, 배포된 백엔드는 reaction-updated를 보낸다.
   // 어느 쪽이 오든 동일하게 반영되어야 한다.
   it.each(["reaction-summary-updated", "reaction-updated"])(

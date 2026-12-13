@@ -16,9 +16,13 @@ const EMOJI_META: Record<string, { label: string; topText: string; icon: Element
 
 interface ReceivedEmojiCardProps {
   data: ReceivedEmojiItem[];
+  title?: string;
 }
 
-export default function ReceivedEmojiCard({ data }: ReceivedEmojiCardProps) {
+export default function ReceivedEmojiCard({
+  data,
+  title = "지금까지 받은 리액션",
+}: ReceivedEmojiCardProps) {
   const hasAnyReaction = data.some((emoji) => emoji.count > 0);
 
   // Sort by count descending to get top emoji
@@ -30,7 +34,7 @@ export default function ReceivedEmojiCard({ data }: ReceivedEmojiCardProps) {
 
   return (
     <div className="gap-sm md:gap-md lg:gap-lg flex flex-1 flex-col">
-      <SectionTitle>지금까지 받은 리액션</SectionTitle>
+      <SectionTitle>{title}</SectionTitle>
       {data.length > 0 && (
         <div className="p-xl border-sm border-border-subtle flex min-h-40 flex-wrap items-center justify-center gap-2 rounded-md max-lg:min-h-0 max-lg:items-start max-lg:border-0 max-lg:p-0 md:gap-3 lg:gap-4">
           {hasAnyReaction ? (

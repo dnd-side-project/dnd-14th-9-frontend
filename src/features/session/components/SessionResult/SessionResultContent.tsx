@@ -86,7 +86,7 @@ export async function SessionResultContent({ sessionId }: SessionResultContentPr
             replace: true,
           },
           {
-            label: "참여자 리포트 보기",
+            label: "전체 리포트 보기",
             href: `/session/${sessionId}/reports`,
             variant: "solid",
             colorScheme: "primary",
