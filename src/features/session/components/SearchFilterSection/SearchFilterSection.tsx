@@ -131,13 +131,13 @@ export function SearchFilterSection() {
           isCategoryExpanded ? "gap-sm items-start" : "gap-xs items-center"
         )}
       >
-        {/* 높이 애니메이션 wrapper — mobile only */}
+        {/* 높이 애니메이션 wrapper — mobile only. max-h는 버튼 h-11(44px) 기준: 1줄 44, 3줄 44×3 + gap 8×2 */}
         <div
           className={cn(
             "min-w-0 flex-1 transition-[max-height] duration-200 ease-in-out",
             isCategoryExpanded
-              ? "max-md:max-h-[139px] max-md:overflow-hidden"
-              : "max-md:max-h-[41px] max-md:overflow-hidden"
+              ? "max-md:max-h-[148px] max-md:overflow-hidden"
+              : "max-md:max-h-[44px] max-md:overflow-hidden"
           )}
         >
           <div
