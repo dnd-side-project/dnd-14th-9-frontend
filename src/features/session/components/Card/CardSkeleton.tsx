@@ -62,6 +62,8 @@ export function CardSkeleton({ className, layout = "vertical", size = "md" }: Ca
               )}
             />
             <div className="bg-surface-strong h-4 w-1/2 rounded-md" />
+            {/* 한 줄 소개 */}
+            <div className="bg-surface-strong h-4 w-2/3 rounded-md" />
           </div>
         </div>
 

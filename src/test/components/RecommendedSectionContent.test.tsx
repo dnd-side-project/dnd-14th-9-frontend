@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
@@ -8,6 +8,7 @@ const mockUseSearchParams = jest.fn();
 const mockUseSuspenseSessionList = jest.fn();
 const mockUseSuspenseMeForEdit = jest.fn();
 const mockRecommendedGrid = jest.fn();
+const mockEmptyCategories = new Set<string>();
 
 jest.mock("next/navigation", () => ({
   useSearchParams: () => mockUseSearchParams(),
@@ -31,11 +32,13 @@ jest.mock("@/features/session/components/RecommendedSection/RecommendedGrid", ()
     keyword,
     page,
     onMetaChange,
+    emptyFallback,
   }: {
     category?: string;
     keyword?: string;
     page?: number;
     onMetaChange?: (meta: { totalPage: number }) => void;
+    emptyFallback?: ReactNode;
   }) => {
     useEffect(() => {
       // 검색 모드: useSuspenseSessionList 호출 시뮬레이션
@@ -53,6 +56,9 @@ jest.mock("@/features/session/components/RecommendedSection/RecommendedGrid", ()
 
     if (keyword) {
       return <div data-testid="recommended-grid">Search: {keyword}</div>;
+    }
+    if (mockEmptyCategories.has(category ?? "") && emptyFallback) {
+      return <>{emptyFallback}</>;
     }
     return <div data-testid="recommended-grid">{category}</div>;
   },
@@ -143,6 +149,7 @@ function setSearchParams(queryString: string) {
 describe("RecommendedSectionContent", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockEmptyCategories.clear();
     setSearchParams("");
     mockUseSuspenseSessionList.mockReturnValue(createSessionListResult());
     mockUseSuspenseMeForEdit.mockReturnValue({
@@ -211,5 +218,18 @@ describe("RecommendedSectionContent", () => {
     expect(mockUseSuspenseMeForEdit).toHaveBeenCalledTimes(1);
     expect(mockRecommendedGrid).toHaveBeenCalledWith("DEVELOPMENT");
     expect(screen.queryByText("지금 바로 참여할 수 있는 세션")).not.toBeInTheDocument();
+  });
+
+  it("관심 카테고리에 추천 세션이 없으면 세션 만들기 placeholder를 보여준다", () => {
+    setSearchParams("category=DESIGN");
+    mockEmptyCategories.add("DESIGN");
+
+    render(<RecommendedSectionContent />);
+
+    expect(
+      screen.getByRole("heading", { name: /테스터\s*님을 위한 추천 세션/ })
+    ).toBeInTheDocument();
+    expect(screen.getByText("그렇다면 세션을 직접 만들어보세요!")).toBeInTheDocument();
+    expect(screen.getByText("디자인")).toBeInTheDocument();
   });
 });

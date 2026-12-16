@@ -7,7 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { Pagination } from "@/components/Pagination/Pagination";
 import { useSuspenseMeForEdit } from "@/features/member/hooks/useMemberHooks";
 import { parseSessionListSearchParams } from "@/features/session/utils/parseSessionListSearchParams";
-import { getCategoryLabel } from "@/lib/constants/category";
+import { getCategoryLabel, type CategoryFilter } from "@/lib/constants/category";
 
 import { useRecommendedCarousel } from "../../hooks/useRecommendedCarousel";
 
@@ -152,6 +152,13 @@ export function RecommendedSectionContent() {
     </SectionHeader>
   );
 
+  const renderEmptyPlaceholder = (placeholderCategory: CategoryFilter) => (
+    <EmptyRecommendedSessionPlaceholder
+      nickname={nickname}
+      categoryLabel={getCategoryLabel(placeholderCategory)}
+    />
+  );
+
   switch (view.type) {
     case "carousel": {
       const desktopCarouselPagination = (
@@ -176,7 +183,10 @@ export function RecommendedSectionContent() {
         <section className="gap-lg xl:gap-2xl flex flex-col">
           {renderHeader(desktopCarouselPagination)}
           <Suspense fallback={<RecommendedGridSkeleton />}>
-            <RecommendedGrid category={view.category} />
+            <RecommendedGrid
+              category={view.category}
+              emptyFallback={renderEmptyPlaceholder(view.category)}
+            />
           </Suspense>
           {/* Mobile: pagination 섹션 하단 center (list 타입) */}
           <div className="flex justify-center md:hidden">{mobileCarouselPagination}</div>
@@ -188,7 +198,10 @@ export function RecommendedSectionContent() {
         <section className="gap-lg xl:gap-2xl flex flex-col">
           {renderHeader()}
           <Suspense fallback={<RecommendedGridSkeleton />}>
-            <RecommendedGrid category={view.category} />
+            <RecommendedGrid
+              category={view.category}
+              emptyFallback={renderEmptyPlaceholder(view.category)}
+            />
           </Suspense>
         </section>
       );
@@ -196,10 +209,7 @@ export function RecommendedSectionContent() {
       return (
         <section className="gap-lg xl:gap-2xl flex flex-col">
           {renderHeader()}
-          <EmptyRecommendedSessionPlaceholder
-            nickname={nickname}
-            categoryLabel={getCategoryLabel(view.placeholderCategory)}
-          />
+          {renderEmptyPlaceholder(view.placeholderCategory)}
         </section>
       );
     default:

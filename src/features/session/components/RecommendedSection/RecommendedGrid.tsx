@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import Link from "next/link";
 
@@ -24,6 +24,8 @@ interface RecommendedGridProps {
   page?: number;
   onMetaChange?: (meta: { totalPage: number }) => void;
   emptyMessage?: string;
+  /** 세션이 없을 때 기본 메시지 대신 렌더링할 UI */
+  emptyFallback?: ReactNode;
 }
 
 export function RecommendedGrid({
@@ -33,6 +35,7 @@ export function RecommendedGrid({
   page = 1,
   onMetaChange,
   emptyMessage,
+  emptyFallback,
 }: RecommendedGridProps) {
   const { data } = useSuspenseSessionList({
     category,
@@ -56,8 +59,12 @@ export function RecommendedGrid({
   const sessions = data.result.sessions;
 
   if (sessions.length === 0) {
+    if (emptyFallback) {
+      return <>{emptyFallback}</>;
+    }
+
     return (
-      <div className="flex min-h-[300px] items-center justify-center">
+      <div className="flex min-h-75 items-center justify-center">
         <p className="text-text-muted text-sm">
           {emptyMessage ?? "해당 카테고리에 모집 중인 세션이 없습니다"}
         </p>
@@ -80,6 +87,7 @@ export function RecommendedGrid({
                   createdAt={session.startTime}
                   title={session.title}
                   nickname={session.hostNickname}
+                  description={session.summary}
                   currentParticipants={session.currentParticipants}
                   maxParticipants={session.maxParticipants}
                   durationMinutes={session.sessionDurationMinutes}
@@ -108,6 +116,7 @@ export function RecommendedGrid({
                 createdAt={session.startTime}
                 title={session.title}
                 nickname={session.hostNickname}
+                description={session.summary}
                 currentParticipants={session.currentParticipants}
                 maxParticipants={session.maxParticipants}
                 durationMinutes={session.sessionDurationMinutes}
