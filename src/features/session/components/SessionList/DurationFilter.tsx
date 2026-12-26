@@ -54,7 +54,7 @@ export function DurationFilter({ isOpen, value, onOpenChange, onSelect }: Durati
           aria-label="진행 시간 선택"
           className="px-xl py-lg border-border-subtle bg-surface-default absolute top-full left-0 z-20 mt-3 w-[256px] rounded-sm border shadow-[0px_0px_2px_0px_#00000014,0px_16px_24px_0px_#0000001F]"
         >
-          <ul role="radiogroup" className="gap-xs flex flex-col">
+          <ul role="radiogroup" className="gap-md flex flex-col">
             {DURATION_OPTIONS.map((option) => {
               const isSelected = option.value === value;
 
@@ -71,7 +71,7 @@ export function DurationFilter({ isOpen, value, onOpenChange, onSelect }: Durati
                   >
                     <span
                       className={cn(
-                        "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-solid bg-transparent",
+                        "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-solid bg-transparent",
                         isSelected
                           ? "border-border-primary-default border-4"
                           : "border-border-strong border"

@@ -18,6 +18,7 @@ import { RecommendedSectionSkeleton } from "./RecommendedSectionSkeleton";
  * - category 파라미터가 지정될 때:
  *   - 관심 카테고리인 경우: 해당 카테고리 카드 노출 (페이지네이션 없음)
  *   - 관심 카테고리가 아닌 경우: EmptyRecommendedSessionPlaceholder 노출
+ * - 관심 카테고리에 모집 중인 세션이 없는 경우에도 EmptyRecommendedSessionPlaceholder 노출
  */
 export function RecommendedSection() {
   const authState = useAuthState();

@@ -21,13 +21,13 @@ describe("CategoryFilterButton", () => {
       "md:h-14",
       "rounded-md"
     );
-    // 시안 tertiary: hover는 배경만, 눌림은 배경 subtler + 글자 secondary
+    // 시안 tertiary: hover는 배경 subtle + 글자 primary, 눌림은 배경 subtler + 글자 secondary
     expect(button).toHaveClass(
       "hover:bg-surface-subtle",
+      "hover:text-text-primary",
       "active:bg-surface-subtler",
       "active:text-text-secondary"
     );
-    expect(button).not.toHaveClass("hover:text-text-primary");
     expect(button.querySelector("svg")).toBeNull();
   });
 

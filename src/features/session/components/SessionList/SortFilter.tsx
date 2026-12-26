@@ -40,7 +40,8 @@ export function SortFilter({ isOpen, value, onOpenChange, onSelect, className }:
         isOpen={isOpen}
         aria-haspopup="dialog"
         onClick={() => onOpenChange(!isOpen)}
-        className={cn("min-w-20", isOpen && "border-transparent! bg-transparent!")}
+        // Figma: 70x28, padding left sm / 나머지 2xs, 라벨-아이콘 gap 2px
+        className={cn("pl-sm! [&>div]:gap-3xs w-[70px]", isOpen && "bg-transparent!")}
       >
         {triggerLabel}
       </Filter>

@@ -71,7 +71,7 @@ export function ParticipantsFilter({
           className="border-border-subtle bg-surface-default absolute top-full right-0 z-20 mt-3 rounded-sm border shadow-[0px_0px_2px_0px_#00000014,0px_16px_24px_0px_#0000001F]"
         >
           <NumericStepper
-            label="참여인원"
+            label="참여 인원"
             hint="최대 10명까지 가능"
             value={selectedParticipants}
             displayValue={`${selectedParticipants}명`}

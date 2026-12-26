@@ -89,6 +89,8 @@ export interface SessionListItem {
   sessionDurationMinutes: number;
   startTime: string;
   imageUrl: string;
+  /** 세션 한 줄 소개 */
+  summary?: string;
 }
 
 // 목록 응답

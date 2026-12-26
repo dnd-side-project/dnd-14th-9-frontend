@@ -478,6 +478,7 @@ export function getMockSessionList(params: SessionListParams = {}): SessionListR
       sessionDurationMinutes: session.sessionDurationMinutes,
       startTime: session.startTime,
       imageUrl: session.imageUrl,
+      summary: session.summary,
     })),
   };
 }
