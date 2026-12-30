@@ -36,7 +36,6 @@
 
 ## 현재 범위 외 (후속 계획)
 
-- 세션 내 실시간 채팅: 실험용 UI 컴포넌트만 존재, 현재 프로덕션 플로우에서는 비활성
 - BGM(노동요): 아직 미구현
 
 ## 기술 스택
@@ -48,11 +47,13 @@
 | Language        | TypeScript                           |
 | Data/State      | TanStack Query, Zustand              |
 | Validation/Form | Zod, React Hook Form                 |
-| Realtime        | SSE (Server-Sent Events)             |
+| Realtime        | SSE, WebSocket (STOMP)               |
 | Test            | Jest, Vitest, Testing Library        |
 | CI/CD           | GitHub Actions, Chromatic, Vercel    |
 
 ## 아키텍처 요약
+
+![GAK 프론트엔드 아키텍처](.github/assets/architecture.png)
 
 1. **App Router 기반 렌더링**
    - 페이지/레이아웃은 `src/app`에서 구성하고, 서버/클라이언트 컴포넌트를 역할에 따라 분리
@@ -63,7 +64,9 @@
    - `src/proxy.ts`에서 공개/보호 경로 분기, 토큰 만료 임박 시 리프레시 자동 시도
 4. **SSE 실시간 이벤트**
    - 대기방/진행상태/리액션 이벤트를 `src/app/api/sse/**` + 클라이언트 훅으로 구독
-5. **데이터 계층**
+5. **WebSocket 실시간 채팅**
+   - `/api/chat/ws-token`으로 토큰을 받은 뒤 STOMP(`@stomp/stompjs`)로 백엔드 WebSocket에 직접 연결 (`src/lib/socket/**`)
+6. **데이터 계층**
    - React Query 기반으로 도메인별 query key 규칙과 공통 훅 패턴을 사용해 조회/캐시 무효화 로직을 표준화
 
 ### 구조적 포인트
